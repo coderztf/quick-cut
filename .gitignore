@@ -1,0 +1,45 @@
+# Python 字节码和扩展模块
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境和本地环境变量
+.venv/
+venv/
+env/
+ENV/
+__pypackages__/
+.env
+.env.*
+!.env.example
+!.env.template
+
+# 构建和打包产物
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+*.whl
+pip-wheel-metadata/
+
+# 测试和覆盖率报告
+.pytest_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# 类型检查和代码检查缓存
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Jupyter 和交互式历史记录
+.ipynb_checkpoints/
+.python_history

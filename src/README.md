@@ -4,30 +4,29 @@
 
 ## 首次使用
 
-把工程文件放到 /Users/devin/工作内容/AI来啦/quick-cut 目录，保留已有项目文件。终端进入该目录并检查依赖。
+启动脚本位于 [release/](../release/)，依赖与它同级的 `src/`。在项目根目录打开终端并检查依赖。
 
 ```bash
-cd "/Users/devin/工作内容/AI来啦/quick-cut"
 python3 --version
 ffmpeg -version
 ffprobe -version
 ```
 
-如已安装 Homebrew，可用 `brew install python ffmpeg` 补齐缺少的依赖。双击脚本若缺少执行权限，运行 `chmod +x ./*.command`。也可直接使用下方 Python 命令。
+如已安装 Homebrew，可用 `brew install python ffmpeg` 补齐缺少的依赖。双击脚本若缺少执行权限，运行 `chmod +x release/*.command`。也可直接使用下方 Python 命令。
 
 ## 每次拍摄后
 
-1. 双击 **1_生成预览视频.command**，选择本次素材目录。成功后 Finder 打开预览目录。只选原片目录，避免把原片和拆分副本放在一起。
+1. 打开 `release/`，双击 **1_生成预览视频.command**，选择本次素材目录。成功后 Finder 打开预览目录。只选原片目录，避免把原片和拆分副本放在一起。
 2. 把目录中的 preview_001.mp4 等所有分卷和 mapping.json 一起上传。复制工程中「给ChatGPT的提示词.txt」的内容发给 ChatGPT。预览含现场原声，映射含相对文件名，上传前请检查隐私。内容很多时可按场景分批提交，同一项目在最后统一生成一份清单。
-3. 下载 highlights.json。双击 **2_自动剪辑高光.command** 选择下载文件。完成后 Finder 打开成片目录。脚本按 JSON 数组顺序剪辑，不会强行截断到 60 秒。
+3. 下载 highlights.json。回到 `release/`，双击 **2_自动剪辑高光.command** 选择下载文件。完成后 Finder 打开成片目录。初剪保留所有符合标准的高光，不设目标时长或时长上限。脚本按 JSON 数组顺序导出全部选段。
 4. 直接使用 highlights.mp4 或将 clips 下的独立 MOV 拖入剪映。输出的 highlights.json 记录原片相对路径、秒数、理由和实际时长，调整后可再次提交本地裁剪。
 
 ## 命令行
 
 ```bash
-python3 prepare.py "/Users/devin/Movies/原始素材/20261222/"
-python3 cut.py "$HOME/Downloads/highlights.json"
-python3 -m unittest -v
+python3 src/prepare.py "/Users/devin/Movies/原始素材/20261222/"
+python3 src/cut.py "$HOME/Downloads/highlights.json"
+python3 -m unittest discover -s src -v
 ```
 
 省略 prepare.py 的参数时使用 config.json 中的 source_dir。图形入口每次弹窗选目录。所有输出在素材目录的 _QuickCut/项目编号前十位/ 下，preview 放预览，output_ 随机后缀目录放每次剪辑。重复扫描自动跳过 _QuickCut 和隐藏项。请勿移动原始文件或清理 ~/Library/Application Support/QuickCut 下的本地项目索引，若已移动请重新生成预览。旧项目可手动删除对应索引和输出。
