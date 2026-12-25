@@ -1,0 +1,10 @@
+{
+  "source_dir": "/Users/devin/Movies/原始素材/20261222/",
+  "min_seconds": 30,
+  "max_mb": 450,
+  "fps": 8,
+  "video_kbps": 350,
+  "audio_kbps": 48,
+  "preview_encoder": "auto",
+  "crf": 16
+}
