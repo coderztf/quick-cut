@@ -43,3 +43,4 @@ htmlcov/
 # Jupyter 和交互式历史记录
 .ipynb_checkpoints/
 .python_history
+.DS_Store
